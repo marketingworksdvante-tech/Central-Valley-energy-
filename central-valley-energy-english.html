@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free Energy Upgrades & Appliances | Central Valley | Fresno, Clovis, Selma, Parlier, Reedley</title>
+<meta name="description" content="Central Valley homeowners may qualify for FREE energy-efficient appliances and home upgrades through PG&E programs. Fresno, Clovis, Selma, Parlier, Reedley. Check eligibility free."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&family=Lora:ital@1&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f8ff;
+  --white:#ffffff;
+  --dark:#001a3d;
+  --navy:#003087;
+  --navy-light:#004aad;
+  --navy-deep:#001f5c;
+  --orange:#f5a800;
+  --orange-dark:#d48e00;
+  --orange-light:#ffd166;
+  --warm:#fff8e6;
+  --light-blue:#e8f0ff;
+  --muted:#5a6a8a;
+  --border:rgba(0,48,135,0.12);
+  --shadow:0 4px 32px rgba(0,26,61,0.1);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--dark);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,26,61,0.92);z-index:999;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:var(--white);width:100%;max-width:500px;position:relative;animation:popIn 0.3s ease;overflow:hidden;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer;z-index:2;}
+.modal-head{background:linear-gradient(135deg,var(--navy),var(--navy-deep));padding:26px 32px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;line-height:1.2;}
+.modal-title span{color:var(--orange);}
+.modal-sub{font-size:12px;color:rgba(255,255,255,0.5);margin-top:5px;}
+.modal-body{padding:28px 32px;}
+.modal-success{display:none;padding:44px 32px;text-align:center;}
+.msi{font-size:52px;margin-bottom:14px;}
+.mst{font-family:'Playfair Display',serif;font-size:24px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.mss{font-size:13px;color:var(--muted);line-height:1.65;}
+
+.fi{width:100%;background:var(--light-blue);border:1px solid var(--border);color:var(--dark);padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;margin-bottom:10px;}
+.fi::placeholder{color:var(--muted);}
+.fi:focus{border-color:var(--navy);background:white;}
+.fsel{width:100%;background:var(--light-blue);border:1px solid var(--border);color:var(--muted);padding:13px 16px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;margin-bottom:10px;cursor:pointer;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sbtn{width:100%;background:linear-gradient(135deg,var(--orange),var(--orange-dark));color:var(--dark);border:none;padding:17px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:4px;}
+.sbtn:hover{background:linear-gradient(135deg,var(--orange-dark),#b87a00);}
+.sbtn:disabled{opacity:0.5;cursor:not-allowed;}
+.fnote{font-size:11px;color:var(--muted);text-align:center;margin-top:10px;}
+
+/* TOP BANNER */
+.top-banner{background:linear-gradient(135deg,var(--navy),var(--navy-deep));padding:11px 24px;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+.tb-pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);animation:pulse 1.5s infinite;}
+.tb-text{font-size:13px;font-weight:600;color:white;}
+.tb-text strong{color:var(--orange);}
+.tb-btn{background:var(--orange);color:var(--dark);padding:8px 18px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;}
+
+/* PGE BADGE BANNER */
+.pge-banner{background:var(--orange);padding:10px 24px;text-align:center;}
+.pge-banner-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.pge-badge{background:var(--navy);color:white;padding:5px 14px;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;}
+.pge-banner-text{font-size:13px;font-weight:700;color:var(--dark);}
+
+/* NAV */
+nav{background:var(--navy);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,26,61,0.3);}
+.nlogo{display:flex;flex-direction:column;}
+.nlogo-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;}
+.nlogo-tag{font-size:10px;font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-top:1px;}
+.nlinks{display:flex;gap:24px;list-style:none;}
+.nlinks a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:13px;font-weight:500;cursor:pointer;transition:color 0.2s;}
+.nlinks a:hover{color:var(--orange);}
+.nright{display:flex;align-items:center;gap:12px;}
+.nphone{font-size:15px;font-weight:700;color:var(--orange);text-decoration:none;}
+.btn-nav{background:var(--orange);color:var(--dark);border:none;padding:11px 20px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+.hamburger span{display:block;width:22px;height:2px;background:white;}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--navy);z-index:99;flex-direction:column;align-items:center;justify-content:center;gap:28px;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-family:'Playfair Display',serif;font-size:32px;color:white;text-decoration:none;cursor:pointer;}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,var(--navy-deep) 0%,var(--navy) 50%,#004aad 100%);padding:80px 40px 0;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,168,0,0.1) 0%,transparent 70%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(245,168,0,0.06) 0%,transparent 70%);pointer-events:none;}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;position:relative;z-index:1;}
+.hero-eyebrow{font-size:11px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--orange);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--orange);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(36px,4.2vw,58px);font-weight:800;line-height:1.05;letter-spacing:-0.02em;color:white;margin-bottom:20px;}
+.hero h1 em{font-style:italic;color:var(--orange);}
+.hero-sub{font-family:'Lora',serif;font-style:italic;font-size:16px;color:rgba(255,255,255,0.65);line-height:1.75;margin-bottom:24px;}
+.crisis-box{background:rgba(245,168,0,0.12);border:1px solid rgba(245,168,0,0.3);padding:20px 22px;margin-bottom:24px;}
+.cb-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:8px;}
+.cb-stat{font-family:'Playfair Display',serif;font-size:22px;font-weight:800;color:white;margin-bottom:4px;}
+.cb-sub{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.55;}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;}
+.ht{font-size:12px;font-weight:600;color:white;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.08);padding:6px 12px;}
+.ht::before{content:'✓';color:var(--orange);font-weight:800;}
+.hero-cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px;}
+.btn-primary{background:var(--orange);color:var(--dark);border:none;padding:16px 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;transition:all 0.2s;}
+.btn-primary:hover{background:var(--orange-dark);transform:translateY(-2px);}
+.btn-outline{background:transparent;color:var(--orange);border:1px solid rgba(245,168,0,0.4);padding:16px 28px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;}
+.hero-areas{font-size:12px;color:rgba(255,255,255,0.45);}
+.hero-areas strong{color:var(--orange);}
+
+/* HERO FORM CARD */
+.hero-form{background:white;padding:32px;box-shadow:0 20px 60px rgba(0,26,61,0.3);}
+.hf-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--navy);margin-bottom:4px;}
+.hf-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.hf-title span{color:var(--navy);}
+.hf-sub{font-size:12px;color:var(--muted);margin-bottom:20px;line-height:1.55;}
+.hf-success{display:none;text-align:center;padding:24px 0;}
+.hfs-icon{font-size:44px;margin-bottom:12px;}
+.hfs-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:8px;}
+.hfs-sub{font-size:13px;color:var(--muted);line-height:1.65;}
+
+/* TRUST BAR */
+.tbar{background:var(--orange);padding:12px 24px;}
+.tbari{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;}
+.tb{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--dark);letter-spacing:0.06em;text-transform:uppercase;}
+.tb::before{content:'✓';font-weight:900;}
+
+/* PROGRAMS SECTION */
+.sec{padding:80px 40px;}
+.seci{max-width:1100px;margin:0 auto;}
+.slabel{font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--navy);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.slabel::before{content:'';display:block;width:20px;height:1px;background:var(--navy);}
+.sh2{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);font-weight:800;line-height:1.05;}
+.sh2 em{font-style:italic;color:var(--navy);}
+
+/* PROGRAM CARDS */
+.prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.prog-card{background:white;padding:30px 24px;border-top:4px solid transparent;transition:all 0.3s;box-shadow:var(--shadow);}
+.prog-card:hover{border-top-color:var(--orange);transform:translateY(-4px);}
+.prog-icon{font-size:36px;margin-bottom:14px;}
+.prog-badge{display:inline-block;background:var(--navy);color:white;padding:4px 12px;font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;}
+.prog-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.prog-desc{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:16px;}
+.prog-benefit{background:var(--warm);border:1px solid rgba(245,168,0,0.3);padding:12px 14px;margin-bottom:14px;}
+.prog-benefit-label{font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange-dark);margin-bottom:4px;}
+.prog-benefit-text{font-size:13px;font-weight:600;color:var(--dark);}
+.prog-btn{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0;}
+
+/* QUALIFY */
+.qualify-bg{background:linear-gradient(160deg,var(--navy-deep),var(--navy));padding:80px 40px;}
+.qualify-inner{max-width:1100px;margin:0 auto;}
+.qualify-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.qual-label{font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.qual-label::before{content:'';display:block;width:20px;height:1px;background:var(--orange);}
+.qual-h2{font-family:'Playfair Display',serif;font-size:clamp(26px,3.5vw,44px);font-weight:800;color:white;line-height:1.05;margin-bottom:16px;}
+.qual-h2 em{font-style:italic;color:var(--orange);}
+.qual-sub{font-size:15px;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:28px;}
+.qual-items{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.qual-item{display:flex;gap:12px;align-items:flex-start;}
+.qi-check{width:28px;height:28px;background:rgba(245,168,0,0.15);border:1px solid rgba(245,168,0,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--orange);flex-shrink:0;font-weight:800;}
+.qi-title{font-size:14px;font-weight:700;color:white;margin-bottom:2px;}
+.qi-desc{font-size:12px;color:rgba(255,255,255,0.5);line-height:1.5;}
+.qual-right{background:rgba(255,255,255,0.04);border:1px solid rgba(245,168,0,0.15);padding:36px;}
+.qr-label{font-size:10px;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;}
+.qr-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:white;margin-bottom:8px;line-height:1.1;}
+.qr-sub{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.65;margin-bottom:20px;}
+.qr-offers{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.qr-offer{background:rgba(245,168,0,0.1);border:1px solid rgba(245,168,0,0.2);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.qro-icon{font-size:20px;flex-shrink:0;}
+.qro-text{font-size:13px;color:rgba(255,255,255,0.8);}
+.qro-text strong{color:var(--orange);}
+.qr-btn{width:100%;background:var(--orange);color:var(--dark);border:none;padding:16px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;}
+.qr-note{font-size:11px;color:rgba(255,255,255,0.3);text-align:center;margin-top:10px;}
+
+/* CRISIS SECTION */
+.crisis-bg{background:var(--bg);padding:80px 40px;}
+.crisis-inner{max-width:1100px;margin:0 auto;}
+.crisis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.ccard{background:white;padding:28px;border-bottom:3px solid var(--border);text-align:center;box-shadow:var(--shadow);}
+.ccard-num{font-family:'Playfair Display',serif;font-size:52px;font-weight:800;color:var(--navy);line-height:1;margin-bottom:6px;}
+.ccard-num span{color:var(--orange);}
+.ccard-label{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.ccard-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* AREAS */
+.areas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.area-card{background:white;padding:24px;border-left:3px solid transparent;transition:all 0.3s;cursor:pointer;box-shadow:var(--shadow);}
+.area-card:hover{border-left-color:var(--navy);}
+.area-city{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.area-zip{font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.area-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.atag{background:var(--light-blue);color:var(--navy);padding:3px 9px;font-size:11px;font-weight:600;}
+.area-desc{font-size:12px;color:var(--muted);line-height:1.65;margin-bottom:12px;}
+.area-btn{font-size:11px;font-weight:700;color:var(--navy);letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;padding:0;}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:44px;}
+.rev-card{background:white;padding:28px;border-top:3px solid transparent;transition:all 0.3s;box-shadow:var(--shadow);}
+.rev-card:hover{border-top-color:var(--orange);}
+.rev-stars{color:var(--orange);font-size:14px;letter-spacing:2px;margin-bottom:12px;}
+.rev-text{font-family:'Lora',serif;font-style:italic;font-size:14px;line-height:1.8;color:var(--dark);margin-bottom:14px;}
+.rev-name{font-size:13px;font-weight:600;color:var(--dark);}
+.rev-area{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* CTA BAND */
+.cta-band{background:var(--navy);padding:64px 40px;text-align:center;}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,48px);font-weight:800;color:white;margin-bottom:10px;}
+.cta-title em{font-style:italic;color:var(--orange);}
+.cta-sub{font-size:15px;color:rgba(255,255,255,0.6);margin-bottom:32px;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-orange{background:var(--orange);color:var(--dark);border:none;padding:16px 32px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;}
+.btn-outline-white{background:transparent;color:white;border:1px solid rgba(255,255,255,0.3);padding:16px 32px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;text-decoration:none;display:inline-block;}
+
+/* INFO */
+.info-bar{background:var(--navy-deep);padding:52px 40px;}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;max-width:900px;margin:0 auto;text-align:center;}
+.iicon{font-size:24px;margin-bottom:10px;}
+.ititle{font-family:'Playfair Display',serif;font-size:18px;color:var(--orange);margin-bottom:6px;}
+.ibody{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.7;}
+.ibody strong{color:rgba(255,255,255,0.8);}
+.ibody a{color:var(--orange);text-decoration:none;}
+
+/* FOOTER */
+footer{background:#000f29;border-top:1px solid rgba(255,255,255,0.06);padding:48px 40px 28px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.fbrand{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:white;}
+.ftagline{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin:4px 0 10px;}
+.fdesc{font-size:13px;color:rgba(255,255,255,0.3);line-height:1.7;max-width:220px;}
+.fphone{font-size:16px;font-weight:600;color:var(--orange);text-decoration:none;display:block;margin-top:12px;}
+.fctitle{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--orange);font-weight:600;margin-bottom:14px;}
+.flinks{list-style:none;}
+.flinks li{margin-bottom:8px;}
+.flinks a{font-size:13px;color:rgba(255,255,255,0.3);text-decoration:none;cursor:pointer;}
+.flinks a:hover{color:white;}
+.fbot{border-top:1px solid rgba(255,255,255,0.05);padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.fcopy{font-size:12px;color:rgba(255,255,255,0.2);}
+.faward{font-size:11px;color:var(--orange);}
+
+.disclaimer{background:var(--light-blue);padding:20px 40px;text-align:center;}
+.disclaimer p{font-size:11px;color:var(--muted);max-width:800px;margin:0 auto;line-height:1.65;}
+
+.smob{display:none;position:fixed;bottom:0;left:0;right:0;z-index:88;background:var(--orange);color:var(--dark);padding:18px;text-align:center;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes popIn{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+
+@media(max-width:900px){
+  .hero-inner,.qualify-grid{grid-template-columns:1fr;}
+  .prog-grid,.crisis-grid,.areas-grid,.rev-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px;}
+  .info-grid{grid-template-columns:1fr;gap:20px;}
+  .smob{display:block;}
+  nav{padding:14px 20px;}
+  .nlinks{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:52px 20px 0;}
+  .sec,.qualify-bg,.crisis-bg{padding:56px 20px;}
+  .cta-btns{flex-direction:column;align-items:center;}
+  .frow{grid-template-columns:1fr;}
+}
+@media(max-width:580px){.footer-top{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-head">
+      <div class="modal-title">Check Your <span>Free Eligibility</span></div>
+      <div class="modal-sub">Free appliances · Lower bills · No cost to check · Central Valley only</div>
+    </div>
+    <div class="modal-body" id="modal-body">
+      <div class="frow">
+        <input class="fi" id="mn" placeholder="Your Full Name *"/>
+        <input class="fi" id="mp" placeholder="Phone Number *" type="tel"/>
+      </div>
+      <div class="frow">
+        <input class="fi" id="mz" placeholder="ZIP Code *"/>
+        <select class="fsel" id="mc">
+          <option value="">Your City</option>
+          <option>Fresno</option>
+          <option>Clovis</option>
+          <option>Selma</option>
+          <option>Parlier</option>
+          <option>Reedley</option>
+          <option>Sanger</option>
+          <option>Fowler</option>
+          <option>Other Central Valley</option>
+        </select>
+      </div>
+      <select class="fsel" id="mb">
+        <option value="">Monthly PG&amp;E Bill Amount</option>
+        <option>Under $150/mo</option>
+        <option>$150 - $250/mo</option>
+        <option>$250 - $400/mo</option>
+        <option>$400 - $600/mo</option>
+        <option>$600+/mo</option>
+      </select>
+      <select class="fsel" id="mo">
+        <option value="">Home Ownership</option>
+        <option>I Own My Home</option>
+        <option>I Rent</option>
+        <option>Mobile Home Owner</option>
+      </select>
+      <button class="sbtn" id="msub" onclick="submitModal()">Check My Free Eligibility Now →</button>
+      <p class="fnote">🔒 Your info is only shared with our Central Valley energy specialists. No spam, ever.</p>
+    </div>
+    <div class="modal-success" id="modal-success">
+      <div class="msi">🎉</div>
+      <div class="mst">You May Qualify!</div>
+      <div class="mss">A local Central Valley energy specialist will call you within 30 minutes to confirm your eligibility for free appliances and energy upgrades.<br/><br/>Questions? Call:<br/><a href="tel:9515054671" style="color:var(--navy);font-weight:700;">(951) 505-4671</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BANNER -->
+<div class="top-banner">
+  <span class="tb-pulse"></span>
+  <span class="tb-text">⚡ Central Valley has some of the <strong>highest energy bills in the nation</strong> — you may qualify for FREE upgrades through PG&E programs</span>
+  <button class="tb-btn" onclick="openModal()">Check Free Eligibility</button>
+</div>
+
+<!-- PGE BADGE BANNER -->
+<div class="pge-banner">
+  <div class="pge-banner-inner">
+    <span class="pge-badge">PG&amp;E Service Area</span>
+    <span class="pge-banner-text">Authorized Energy Savings Assistance Program · ESA · CARE · FERA · Serving Fresno, Clovis, Selma, Parlier, Reedley & Central Valley</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nlogo">
+    <span class="nlogo-name">Central Valley Energy Savings</span>
+    <span class="nlogo-tag">PG&E Energy Programs · Fresno County</span>
+  </div>
+  <ul class="nlinks">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#qualify">Do I Qualify?</a></li>
+    <li><a href="#areas">Service Areas</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <div class="nright">
+    <a href="tel:9515054671" class="nphone">(951) 505-4671</a>
+    <button class="btn-nav" onclick="openModal()">Check Eligibility Free</button>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('mobmenu').classList.add('open')"><span/><span/><span/></button>
+</nav>
+
+<div class="mob-menu" id="mobmenu">
+  <button onclick="document.getElementById('mobmenu').classList.remove('open')" style="position:absolute;top:24px;right:24px;background:none;border:none;font-size:28px;cursor:pointer;color:white;">✕</button>
+  <a href="#programs" onclick="document.getElementById('mobmenu').classList.remove('open')">Programs</a>
+  <a href="#qualify" onclick="document.getElementById('mobmenu').classList.remove('open')">Do I Qualify?</a>
+  <a href="#areas" onclick="document.getElementById('mobmenu').classList.remove('open')">Service Areas</a>
+  <button class="btn-nav" onclick="openModal();document.getElementById('mobmenu').classList.remove('open')">Check Free Eligibility</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Fresno · Clovis · Selma · Parlier · Reedley · Central Valley</div>
+      <h1>Life Is Expensive.<br/>Your Energy Bill<br/>Shouldn't <em>Break the Bank.</em></h1>
+      <p class="hero-sub">Central Valley homeowners may qualify for FREE energy-efficient appliances, washer & dryer, and home upgrades through PG&E energy programs. No cost to check. No obligation.</p>
+      <div class="crisis-box">
+        <div class="cb-label">⚡ Central Valley Energy Crisis</div>
+        <div class="cb-stat">Highest energy bills in the nation — we're here to help.</div>
+        <div class="cb-sub">Triple-digit summers. Freezing winters. Skyrocketing PG&E bills. Central Valley families deserve relief — and these programs exist to provide it.</div>
+      </div>
+      <div class="hero-trust">
+        <span class="ht">Free Washer & Dryer</span>
+        <span class="ht">Free Energy Upgrades</span>
+        <span class="ht">CARE Bill Discounts</span>
+        <span class="ht">No Cost to Check</span>
+      </div>
+      <div class="hero-cta-row">
+        <button class="btn-primary" onclick="openModal()">Check My Free Eligibility →</button>
+        <a href="tel:9515054671" class="btn-outline">📞 (951) 505-4671</a>
+      </div>
+      <p class="hero-areas">Serving <strong>Fresno</strong>, <strong>Clovis</strong>, <strong>Selma</strong>, <strong>Parlier</strong>, <strong>Reedley</strong>, <strong>Sanger</strong>, <strong>Fowler</strong> & all of Central Valley</p>
+    </div>
+    <div>
+      <div class="hero-form">
+        <div id="hf-wrap">
+          <div class="hf-label">Free Eligibility Check</div>
+          <div class="hf-title">Could You Qualify for <span>Free Appliances?</span></div>
+          <div class="hf-sub">Income-qualified Central Valley homeowners may receive a FREE washer & dryer, energy-efficient appliances, and home upgrades at no cost through PG&E's Energy Savings Assistance Program.</div>
+          <input class="fi" id="hn" placeholder="Your Full Name *"/>
+          <input class="fi" id="hp" placeholder="Phone Number *" type="tel"/>
+          <input class="fi" id="hz" placeholder="ZIP Code *"/>
+          <select class="fsel" id="hc">
+            <option value="">Your City</option>
+            <option>Fresno</option>
+            <option>Clovis</option>
+            <option>Selma</option>
+            <option>Parlier</option>
+            <option>Reedley</option>
+            <option>Sanger</option>
+            <option>Fowler</option>
+            <option>Other Central Valley</option>
+          </select>
+          <select class="fsel" id="hb">
+            <option value="">Monthly PG&amp;E Bill</option>
+            <option>Under $150/mo</option>
+            <option>$150 - $250/mo</option>
+            <option>$250 - $400/mo</option>
+            <option>$400+/mo</option>
+          </select>
+          <button class="sbtn" id="hsub" onclick="submitHero()">Check My Free Eligibility →</button>
+          <p class="fnote">🔒 No spam. Your info is used only to check your eligibility for free programs.</p>
+        </div>
+        <div class="hf-success" id="hf-success">
+          <div class="hfs-icon">✅</div>
+          <div class="hfs-title">Request Received!</div>
+          <div class="hfs-sub">A Central Valley energy specialist will call you within 30 minutes to go over your free eligibility.<br/><br/>For immediate help:<br/><strong style="color:var(--navy);">(951) 505-4671</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="tbar">
+  <div class="tbari">
+    <span class="tb">Free Eligibility Check</span>
+    <span class="tb">No Obligation Ever</span>
+    <span class="tb">PG&E Service Area</span>
+    <span class="tb">Fresno County Specialists</span>
+    <span class="tb">Free Washer & Dryer Available</span>
+  </div>
+</div>
+
+<!-- CENTRAL VALLEY CRISIS STATS -->
+<section class="crisis-bg">
+  <div class="crisis-inner">
+    <div class="slabel">The Central Valley Energy Crisis</div>
+    <h2 class="sh2">Why Central Valley Families<br/>Pay <em>More Than Anyone</em> in the Nation</h2>
+    <div class="crisis-grid">
+      <div class="ccard">
+        <div class="ccard-num">#<span>1</span></div>
+        <div class="ccard-label">Highest Energy Costs</div>
+        <div class="ccard-desc">The Central Valley consistently ranks among the highest energy cost regions in the entire nation. Triple-digit summers drive bills to unaffordable levels.</div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-num">115<span>°</span></div>
+        <div class="ccard-label">Summer Temperatures</div>
+        <div class="ccard-desc">Fresno, Selma, Parlier and surrounding cities face brutal summer heat. AC runs nonstop — driving PG&E bills through the roof from June through October.</div>
+      </div>
+      <div class="ccard">
+        <div class="ccard-num">$0</div>
+        <div class="ccard-label">Cost to Check Eligibility</div>
+        <div class="ccard-desc">Programs exist specifically to help Central Valley homeowners. There is absolutely no cost to check if you qualify for free upgrades and bill discounts.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="sec" id="programs" style="background:var(--bg);">
+  <div class="seci">
+    <div class="slabel">PG&E Energy Programs</div>
+    <h2 class="sh2">Free Programs Available to <em>Qualifying Homeowners</em></h2>
+    <div class="prog-grid">
+      <div class="prog-card">
+        <div class="prog-icon">🏠</div>
+        <div class="prog-badge">ESA Program</div>
+        <div class="prog-name">Energy Savings Assistance</div>
+        <div class="prog-desc">PG&E's Energy Savings Assistance (ESA) Program provides free energy-efficient upgrades to income-qualified households. No cost to qualifying homeowners or renters.</div>
+        <div class="prog-benefit"><div class="prog-benefit-label">What You May Receive</div><div class="prog-benefit-text">Free washer & dryer, water heater, refrigerator, furnace, lighting upgrades & weatherization</div></div>
+        <button class="prog-btn" onclick="openModal()">Check My Eligibility →</button>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">⚡</div>
+        <div class="prog-badge">CARE Program</div>
+        <div class="prog-name">California Alternate Rates for Energy</div>
+        <div class="prog-desc">The CARE program provides a monthly rate discount of about 38% on electricity and 20% on gas for income-qualifying PG&E customers in Central Valley.</div>
+        <div class="prog-benefit"><div class="prog-benefit-label">Monthly Savings</div><div class="prog-benefit-text">Up to 38% off your monthly PG&E electric bill — every single month, automatically</div></div>
+        <button class="prog-btn" onclick="openModal()">Check My Eligibility →</button>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">💡</div>
+        <div class="prog-badge">FERA Program</div>
+        <div class="prog-name">Family Electric Rate Assistance</div>
+        <div class="prog-desc">FERA provides a 18% discount on electricity for households that don't qualify for CARE but still need assistance. Automatically checked when you apply for CARE.</div>
+        <div class="prog-benefit"><div class="prog-benefit-label">Who Qualifies</div><div class="prog-benefit-text">Households of 3+ people with income up to 250% of federal poverty guidelines</div></div>
+        <button class="prog-btn" onclick="openModal()">Check My Eligibility →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DO I QUALIFY -->
+<section class="qualify-bg" id="qualify">
+  <div class="qualify-inner">
+    <div class="qualify-grid">
+      <div>
+        <div class="qual-label">Who Qualifies</div>
+        <h2 class="qual-h2">Central Valley Homeowners<br/>Who May <em>Qualify</em></h2>
+        <p class="qual-sub">These programs are designed specifically for working families in the Central Valley. If any of these apply to you, you likely qualify.</p>
+        <div class="qual-items">
+          <div class="qual-item"><div class="qi-check">✓</div><div><div class="qi-title">PG&E Customer</div><div class="qi-desc">You receive a PG&E electric or gas bill for your home in the Central Valley.</div></div></div>
+          <div class="qual-item"><div class="qi-check">✓</div><div><div class="qi-title">Income Guidelines</div><div class="qi-desc">Household income at or below 200% of federal poverty guidelines (about $62,400/year for a family of four).</div></div></div>
+          <div class="qual-item"><div class="qi-check">✓</div><div><div class="qi-title">Home Age</div><div class="qi-desc">Your home, apartment, or mobile home is at least 5 years old — most Central Valley homes easily qualify.</div></div></div>
+          <div class="qual-item"><div class="qi-check">✓</div><div><div class="qi-title">Fresno County & Surrounding Area</div><div class="qi-desc">Serving Fresno, Clovis, Selma, Parlier, Reedley, Sanger, Fowler and all Central Valley cities.</div></div></div>
+        </div>
+        <button class="btn-orange" onclick="openModal()">Check My Eligibility Now — It's Free →</button>
+      </div>
+      <div class="qual-right">
+        <div class="qr-label">What Qualifying Households Receive</div>
+        <div class="qr-title">Free Upgrades, Free Appliances, Lower Bills</div>
+        <div class="qr-sub">No cost to you. An energy specialist comes to your home and determines exactly what you qualify for.</div>
+        <div class="qr-offers">
+          <div class="qr-offer"><div class="qro-icon">🫧</div><div class="qro-text"><strong>Free Washer & Dryer</strong> — Energy-efficient models for qualifying households</div></div>
+          <div class="qr-offer"><div class="qro-icon">🌡️</div><div class="qro-text"><strong>Free Water Heater</strong> — Heat pump water heater upgrade at no cost</div></div>
+          <div class="qr-offer"><div class="qro-icon">❄️</div><div class="qro-text"><strong>Free Refrigerator</strong> — Replace old inefficient units with energy-star models</div></div>
+          <div class="qr-offer"><div class="qro-icon">💡</div><div class="qro-text"><strong>Free LED Lighting</strong> — Whole-home lighting upgrade included</div></div>
+          <div class="qr-offer"><div class="qro-icon">⚡</div><div class="qro-text"><strong>Up to 38% Off Your PG&E Bill</strong> — Monthly CARE discount applied automatically</div></div>
+        </div>
+        <button class="qr-btn" onclick="openModal()">Check My Free Eligibility →</button>
+        <div class="qr-note">No cost · No obligation · No sales pressure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section class="sec" id="areas" style="background:var(--white);">
+  <div class="seci">
+    <div class="slabel">Where We Serve</div>
+    <h2 class="sh2">Serving Homeowners Across <em>Central Valley</em></h2>
+    <div class="areas-grid">
+      <div class="area-card" onclick="openModal()"><div class="area-city">Fresno</div><div class="area-zip">ZIP: 93701–93730+</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">CARE</span><span class="atag">Free Appliances</span></div><p class="area-desc"><strong>Fresno homeowners</strong> with high PG&E bills may qualify for free appliances and energy upgrades. Check eligibility in 60 seconds.</p><button class="area-btn">Check Eligibility in Fresno →</button></div>
+      <div class="area-card" onclick="openModal()"><div class="area-city">Clovis</div><div class="area-zip">ZIP: 93611–93619</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">FERA</span><span class="atag">Free Upgrades</span></div><p class="area-desc"><strong>Clovis homeowners</strong> — check if you qualify for PG&E's free energy savings programs and appliance upgrades.</p><button class="area-btn">Check Eligibility in Clovis →</button></div>
+      <div class="area-card" onclick="openModal()"><div class="area-city">Selma</div><div class="area-zip">ZIP: 93662</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">CARE</span><span class="atag">Free W&D</span></div><p class="area-desc"><strong>Selma homeowners</strong> facing high summer bills may qualify for free washer, dryer, and full energy upgrades.</p><button class="area-btn">Check Eligibility in Selma →</button></div>
+      <div class="area-card" onclick="openModal()"><div class="area-city">Parlier</div><div class="area-zip">ZIP: 93648</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">CARE</span><span class="atag">Free Appliances</span></div><p class="area-desc"><strong>Parlier homeowners</strong> — see if your household qualifies for completely free energy-efficient upgrades through PG&E programs.</p><button class="area-btn">Check Eligibility in Parlier →</button></div>
+      <div class="area-card" onclick="openModal()"><div class="area-city">Reedley</div><div class="area-zip">ZIP: 93654</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">FERA</span><span class="atag">Free Upgrades</span></div><p class="area-desc"><strong>Reedley homeowners</strong> — check your eligibility for PG&E energy programs and free appliance upgrades now.</p><button class="area-btn">Check Eligibility in Reedley →</button></div>
+      <div class="area-card" onclick="openModal()"><div class="area-city">Sanger & Fowler</div><div class="area-zip">ZIP: 93657 · 93625</div><div class="area-tags"><span class="atag">ESA Program</span><span class="atag">CARE</span><span class="atag">Free W&D</span></div><p class="area-desc"><strong>Sanger & Fowler homeowners</strong> — these small Central Valley cities often have the highest eligibility rates for free programs.</p><button class="area-btn">Check Eligibility →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" id="reviews" style="background:var(--bg);">
+  <div class="seci">
+    <div class="slabel">What Central Valley Families Say</div>
+    <h2 class="sh2">Real Results for <em>Real Central Valley Families</em></h2>
+    <div class="rev-grid">
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"My PG&E bill was over $500 a month in the summer. After the program, my bill dropped and I got a new washer and dryer delivered to my door. I cried. This changed our family's life."</p><div class="rev-name">Local Homeowner</div><div class="rev-area">Fresno, CA</div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"I didn't think I would qualify but I did. They came to my house, upgraded everything for free, and now my electric bill is a fraction of what it was. These programs are real."</p><div class="rev-name">Local Homeowner</div><div class="rev-area">Selma, CA</div></div>
+      <div class="rev-card"><div class="rev-stars">★★★★★</div><p class="rev-text">"Life is expensive here in the Central Valley. Getting these free upgrades through PG&E's program gave us real relief. I tell every neighbor to check if they qualify."</p><div class="rev-name">Local Homeowner</div><div class="rev-area">Parlier, CA</div></div>
+    </div>
+    <div style="text-align:center;margin-top:44px;"><button class="btn-orange" onclick="openModal()">Check My Free Eligibility Now →</button></div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div class="cta-title">Life Is Expensive Enough.<br/><em>Don't Pay More Than You Have To.</em></div>
+  <div class="cta-sub">Central Valley families deserve relief. Check your eligibility for free upgrades in 60 seconds.</div>
+  <div class="cta-btns">
+    <button class="btn-orange" onclick="openModal()">Check Free Eligibility Now →</button>
+    <a href="tel:9515054671" class="btn-outline-white">📞 Call (951) 505-4671</a>
+  </div>
+</section>
+
+<!-- INFO -->
+<div class="info-bar">
+  <div class="info-grid">
+    <div><div class="iicon">📍</div><div class="ititle">Service Area</div><div class="ibody">Fresno, Clovis, Selma, Parlier,<br/>Reedley, Sanger, Fowler & Central Valley</div></div>
+    <div><div class="iicon">🕐</div><div class="ititle">Hours</div><div class="ibody">Mon–Sat: 8am–7pm<br/><strong>Free Eligibility Check Anytime</strong></div></div>
+    <div><div class="iicon">📞</div><div class="ititle">Call Anytime</div><div class="ibody"><a href="tel:9515054671"><strong>(951) 505-4671</strong></a><br/>Free eligibility check, no obligation</div></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="fbrand">Central Valley Energy Savings</div>
+        <div class="ftagline">PG&E Energy Programs · Fresno County</div>
+        <p class="fdesc">Helping Central Valley homeowners access free energy programs. Serving Fresno, Clovis, Selma, Parlier, Reedley and surrounding communities.</p>
+        <a href="tel:9515054671" class="fphone">(951) 505-4671</a>
+      </div>
+      <div>
+        <div class="fctitle">Programs</div>
+        <ul class="flinks"><li><a onclick="openModal()">ESA Program</a></li><li><a onclick="openModal()">CARE Discount</a></li><li><a onclick="openModal()">FERA Discount</a></li><li><a onclick="openModal()">Free Washer & Dryer</a></li><li><a onclick="openModal()">Free Appliances</a></li></ul>
+      </div>
+      <div>
+        <div class="fctitle">Service Areas</div>
+        <ul class="flinks"><li><a onclick="openModal()">Fresno</a></li><li><a onclick="openModal()">Clovis</a></li><li><a onclick="openModal()">Selma</a></li><li><a onclick="openModal()">Parlier</a></li><li><a onclick="openModal()">Reedley</a></li><li><a onclick="openModal()">Sanger & Fowler</a></li></ul>
+      </div>
+      <div>
+        <div class="fctitle">Company</div>
+        <ul class="flinks"><li><a href="#reviews">Reviews</a></li><li><a onclick="openModal()">Check Eligibility</a></li><li><a href="tel:9515054671">Contact Us</a></li></ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="fcopy">© 2025 Central Valley Energy Savings. All Rights Reserved. Serving PG&E customers in Fresno County and Central Valley, CA.</div>
+      <div class="faward">⚡ Helping Central Valley Families Save Money on Energy</div>
+    </div>
+  </div>
+</footer>
+
+<div class="disclaimer">
+  <p>* Free appliance and energy upgrade offers are available through PG&E's Energy Savings Assistance (ESA) Program to income-qualifying households. Eligibility is subject to program requirements, income verification, and availability. CARE and FERA discounts are subject to PG&E program terms. We are an authorized referral service — we are not affiliated with PG&E. Individual results may vary. Not all households will qualify for all benefits. Contact us for complete eligibility details.</p>
+</div>
+
+<a href="tel:9515054671" class="smob">⚡ Free Energy Upgrades — Check Eligibility Now</a>
+
+<script>
+const ZAPIER = "https://hooks.zapier.com/hooks/catch/27593826/4yj9qiu/";
+
+function openModal() {
+  document.getElementById('modal').classList.add('open');
+  setTimeout(() => document.getElementById('mn').focus(), 100);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  setTimeout(() => {
+    document.getElementById('modal-body').style.display = 'block';
+    document.getElementById('modal-success').style.display = 'none';
+    document.getElementById('msub').disabled = false;
+    document.getElementById('msub').textContent = 'Check My Free Eligibility Now →';
+    ['mn','mp','mz'].forEach(id => document.getElementById(id).value = '');
+  }, 300);
+}
+
+document.getElementById('modal').addEventListener('click', e => { if (e.target === document.getElementById('modal')) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+async function submitModal() {
+  const n = document.getElementById('mn').value.trim();
+  const p = document.getElementById('mp').value.trim();
+  const z = document.getElementById('mz').value.trim();
+  if (!n || !p || !z) { alert('Please enter your name, phone, and ZIP code.'); return; }
+  const btn = document.getElementById('msub');
+  btn.disabled = true; btn.textContent = 'Checking Eligibility...';
+  await zap({name:n, phone:p, zip:z, city:document.getElementById('mc').value, bill:document.getElementById('mb').value, ownership:document.getElementById('mo').value, form:'modal', source:'Central Valley Energy EN'});
+  document.getElementById('modal-body').style.display = 'none';
+  document.getElementById('modal-success').style.display = 'block';
+}
+
+async function submitHero() {
+  const n = document.getElementById('hn').value.trim();
+  const p = document.getElementById('hp').value.trim();
+  const z = document.getElementById('hz').value.trim();
+  if (!n || !p || !z) { alert('Please enter your name, phone, and ZIP code.'); return; }
+  const btn = document.getElementById('hsub');
+  btn.disabled = true; btn.textContent = 'Checking Eligibility...';
+  await zap({name:n, phone:p, zip:z, city:document.getElementById('hc').value, bill:document.getElementById('hb').value, form:'hero', source:'Central Valley Energy EN'});
+  document.getElementById('hf-wrap').style.display = 'none';
+  document.getElementById('hf-success').style.display = 'block';
+}
+
+async function zap(data) {
+  try {
+    await fetch(ZAPIER, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({...data, timestamp: new Date().toISOString()})
+    });
+  } catch(e) { console.log(e); }
+}
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+</script>
+</body>
+</html>
